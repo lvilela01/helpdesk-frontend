@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router";
 
-import { Client } from "../pages/Client";
+import { ClientTickets } from "../pages/ClientTickets";
+import { ClientTicketsNew } from "../pages/ClientTicketsNew";
 import { NotFound } from "../pages/NotFound";
 import { AppLayout } from "../components/AppLayout";
 
@@ -9,7 +10,8 @@ export function ClientsRoutes() {
     <Routes>
 
       <Route path="/" element={<AppLayout />}>
-        <Route path="/" element={<Client />} />
+        <Route path="/clientTickets" element={<ClientTickets />} />
+        <Route path="/clientTickets/new" element={<ClientTicketsNew />} />
       </Route>
 
       <Route path="*" element={<NotFound />} />

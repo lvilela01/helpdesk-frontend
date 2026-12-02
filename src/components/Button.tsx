@@ -11,7 +11,7 @@ export function Button({
   ...rest
 }: Props) {
   return (
-    <button type={type} disabled={isLoading} {...rest} className="flex items-center justify-center bg-gray-200 rounded-md text-gray-600 p-2.5 mt-10 cursor-pointer hover:bg-gray-300 transition ease-linear disabled:opacity-50 disabled:cursor-progress">
+    <button type={type} disabled={isLoading} {...rest} className="flex items-center justify-center bg-gray-200 rounded-md text-gray-600 p-2.5 cursor-pointer hover:bg-gray-300 transition ease-linear disabled:opacity-50 disabled:cursor-progress">
       {children}
     </button>
   );

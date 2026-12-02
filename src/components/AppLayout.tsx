@@ -2,23 +2,26 @@ import { Outlet, NavLink } from "react-router";
 import logoSvg from "../assets/Logo_IconDark.svg";
 import list from "../assets/icons/clipboard-list.svg";
 import add from "../assets/icons/plus.svg";
+import users from "../assets/icons/users.svg";
+import clients from "../assets/icons/briefcase-business.svg";
+import services from "../assets/icons/wrench.svg";
 
 type Role = "client" | "coach" | "admin" | "superadmin";
 
 const menuByRole = {
   client: [
-    { label: "Meus chamados", to: "/tickets", icon: list },
-    { label: "Criar chamado", to: "/tickets/new", icon: add },
+    { label: "Meus chamados", to: "/clientTickets", icon: list },
+    { label: "Criar chamado", to: "/clientTickets/new", icon: add },
   ],
-  coach: [{ label: "Meus chamados", to: "/tickets" }],
+  coach: [{ label: "Meus chamados", to: "/tickets", icon: list }],
   admin: [
-    { label: "Chamados", to: "/tickets" },
-    { label: "Técnicos", to: "/coachs" },
-    { label: "Clientes", to: "/clients" },
-    { label: "Serviços", to: "/services" },
+    { label: "Chamados", to: "/tickets", icon: list },
+    { label: "Técnicos", to: "/coachs", icon: users },
+    { label: "Clientes", to: "/clients", icon: clients },
+    { label: "Serviços", to: "/services", icon: services },
   ],
   superadmin: [],
-} satisfies Record<Role, { label: string; to: string }[]>;
+} satisfies Record<Role, { label: string; to: string, icon?: string }[]>;
 
 export function AppLayout() {
   const role: Role = "client";
@@ -43,8 +46,9 @@ export function AppLayout() {
             <NavLink
               key={item.to}
               to={item.to}
+              end={item.to === "/clientTickets"}
               className={({ isActive }) =>
-                `h-11 w-full flex justify-center items-center rounded-md gap-3 ${
+                `h-11 w-full flex items-center rounded-md gap-3 p-3 text-sm ${
                   isActive
                     ? "bg-blue-dark text-white"
                     : "text-gray-400 hover:bg-gray-200"
@@ -77,7 +81,7 @@ export function AppLayout() {
         </footer>
       </aside>
 
-      <div className="bg-gray-500 min-w-0 flex-1 overflow-y-auto rounded-tl-[20px]">
+      <div className="bg-gray-600 min-w-0 flex-1 overflow-y-auto rounded-tl-[20px]">
         <main className="pt-13 pb-12 px-12">
           <Outlet />
         </main>
