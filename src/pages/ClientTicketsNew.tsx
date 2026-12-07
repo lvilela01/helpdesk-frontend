@@ -11,7 +11,7 @@ export function ClientTicketsNew() {
   const [category, setCategory] = useState("");
 
   return (
-    <div className="mx-auto w-full max-w-200 max-h-128.5">
+    <div className="mx-auto w-full max-w-200">
       <h1 className="text-2xl text-blue-dark font-bold leading-[1.4] mb-6">
         Novo chamado
       </h1>

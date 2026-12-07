@@ -5,6 +5,7 @@ import add from "../assets/icons/plus.svg";
 import users from "../assets/icons/users.svg";
 import clients from "../assets/icons/briefcase-business.svg";
 import services from "../assets/icons/wrench.svg";
+import menu from "../assets/icons/menu.svg"
 
 type Role = "client" | "coach" | "admin" | "superadmin";
 
@@ -27,8 +28,8 @@ export function AppLayout() {
   const role: Role = "client";
 
   return (
-    <div className="h-screen bg-gray-100 flex overflow-hidden pt-3">
-      <aside className="flex h-full w-50 shrink-0 flex-col">
+    <div className="bg-gray-100 h-screen flex overflow-hidden lg:pt-3">
+      <aside className="hidden w-50 shrink-0 flex-col lg:flex">
         <header className="flex items-center gap-3 border-b-2 border-gray-200  py-6 px-5">
           <img src={logoSvg} alt="" className="h-11 w-11" />
           <div className="flex flex-col">
@@ -81,8 +82,29 @@ export function AppLayout() {
         </footer>
       </aside>
 
-      <div className="bg-gray-600 min-w-0 flex-1 overflow-y-auto rounded-tl-[20px]">
-        <main className="pt-13 pb-12 px-12">
+      <div className=" flex min-w-0 flex-1 flex-col">
+        <header className="flex h-23 items-center  px-4 lg:hidden">
+          <img src={menu} alt="" className="size-10 mr-4"/>
+
+          <img src={logoSvg} alt="" className="size-11 mr-3" />
+          <div className="flex flex-col">
+            <h1 className="text-gray-600 text-xl leading-[1.4] font-bold">
+              HelpDesk
+            </h1>
+            <p className="text-blue-light text-xxs font-bold uppercase">
+              CLIENTE
+            </p>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-base text-sm text-gray-600 ml-auto"
+          >
+            UC
+          </div>
+        </header>
+
+        <main className="bg-gray-600 min-w-0 flex-1 overflow-y-auto rounded-t-[30px] lg:rounded-tr-none lg:rounded-tl-[20px] px-6 py-7 lg:pt-13 lg:pb-12 lg:px-12">
           <Outlet />
         </main>
       </div>
